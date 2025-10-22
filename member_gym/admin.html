@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin - Transaksi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="main-content">
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">Admin - Kelola Transaksi</h1>
+                <p>Masukkan admin key untuk melihat transaksi</p>
+                <div style="margin:12px 0;display:flex;gap:8px;align-items:center;">
+                    <input id="adminEmail" class="form-input" placeholder="Email admin" value="admin" />
+                    <input id="adminPassword" type="password" class="form-input" placeholder="Password" value="admin" />
+                    <button id="loginAdminBtn" class="btn btn-primary">Masuk</button>
+                </div>
+                <div id="adminArea" style="display:none;">
+                    <h3>Daftar Transaksi</h3>
+                    <div id="txList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

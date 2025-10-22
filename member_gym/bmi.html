@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator BMI - PowerFit Gym</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">💪</span>
+                <span class="logo-text">PowerFit</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="about.html" class="nav-link">Tentang</a>
+                <a href="services.html" class="nav-link">Layanan</a>
+                <a href="bmi.html" class="nav-link active">Kalkulator BMI</a>
+                <a href="register.html" class="nav-link">Daftar</a>
+                <a href="login.html" class="nav-link">Masuk</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">Kalkulator <span class="accent-text">BMI</span></h1>
+                <p class="page-subtitle">Hitung Indeks Massa Tubuh Anda dan pahami status kesehatan Anda</p>
+            </div>
+        </section>
+
+        <section class="bmi-section">
+            <div class="container">
+                <div class="bmi-container">
+                    <div class="bmi-calculator">
+                        <div class="calculator-header">
+                            <h2>Hitung BMI Anda</h2>
+                            <p>Masukkan tinggi badan dan berat badan Anda untuk mendapatkan skor BMI</p>
+                        </div>
+
+                        <form class="bmi-form" id="bmiForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="height" class="form-label">Tinggi Badan</label>
+                                    <div class="input-group">
+                                        <input type="number" id="height" name="height" class="form-input" step="0.1" min="0" placeholder="170" required>
+                                        <select id="heightUnit" class="unit-select">
+                                            <option value="cm">cm</option>
+                                            <option value="ft">ft</option>
+                                        </select>
+                                    </div>
+                                    <div class="error-message" id="heightError"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="weight" class="form-label">Berat Badan</label>
+                                    <div class="input-group">
+                                        <input type="number" id="weight" name="weight" class="form-input" step="0.1" min="0" placeholder="70" required>
+                                        <select id="weightUnit" class="unit-select">
+                                            <option value="kg">kg</option>
+                                            <option value="lbs">lbs</option>
+                                        </select>
+                                    </div>
+                                    <div class="error-message" id="weightError"></div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Hitung BMI</button>
+                        </form>
+
+                        <div class="bmi-result" id="bmiResult" style="display: none;">
+                            <div class="result-header">
+                                <h3>Hasil BMI Anda</h3>
+                            </div>
+                            <div class="result-content">
+                                <div class="bmi-score">
+                                    <span class="score-value" id="bmiValue">0</span>
+                                    <span class="score-unit">kg/m²</span>
+                                </div>
+                                <div class="bmi-category" id="bmiCategory">
+                                    <span class="category-label">Kategori:</span>
+                                    <span class="category-value" id="categoryValue">Normal</span>
+                                </div>
+                                <div class="bmi-description" id="bmiDescription">
+                                    BMI Anda menunjukkan berat badan yang normal untuk tinggi badan Anda.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bmi-info">
+                        <div class="info-card">
+                            <h3>Memahami BMI</h3>
+                            <p>Indeks Massa Tubuh (BMI) adalah ukuran lemak tubuh berdasarkan tinggi dan berat badan. Ini memberikan gambaran umum apakah Anda memiliki berat badan yang sehat untuk tinggi badan Anda.</p>
+                            
+                            <div class="bmi-ranges">
+                                <h4>Kategori BMI:</h4>
+                                <div class="range-item underweight">
+                                    <span class="range-label">Kurus</span>
+                                    <span class="range-value">Kurang dari 18.5</span>
+                                </div>
+                                <div class="range-item normal">
+                                    <span class="range-label">Berat Badan Normal</span>
+                                    <span class="range-value">18.5 - 24.9</span>
+                                </div>
+                                <div class="range-item overweight">
+                                    <span class="range-label">Berat Berlebih</span>
+                                    <span class="range-value">25.0 - 29.9</span>
+                                </div>
+                                <div class="range-item obese">
+                                    <span class="range-label">Obesitas</span>
+                                    <span class="range-value">30.0 ke atas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>Catatan Penting</h3>
+                            <ul class="note-list">
+                                <li>BMI adalah alat penyaringan, bukan metode diagnosis</li>
+                                <li>BMI tidak membedakan antara otot dan lemak</li>
+                                <li>Atlet dapat memiliki BMI lebih tinggi karena massa otot</li>
+                                <li>Konsultasikan dengan profesional kesehatan untuk penilaian yang akurat</li>
+                                <li>Perhitungan BMI dapat berbeda berdasarkan kelompok usia</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>Langkah Selanjutnya</h3>
+                            <p>Berdasarkan hasil BMI Anda, pertimbangkan langkah-langkah berikut:</p>
+                            <div class="action-buttons">
+                                <a href="services.html" class="btn btn-secondary">Lihat Program Kami</a>
+                                <a href="register.html" class="btn btn-primary">Bergabung dengan PowerFit</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="health-tips">
+            <div class="container">
+                <h2 class="section-title">Tips Kesehatan & Kebugaran</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🥗</div>
+                        <h3>Gizi Seimbang</h3>
+                        <p>Jaga pola makan seimbang dengan porsi protein, karbohidrat, dan lemak sehat yang tepat untuk kesehatan optimal.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">💧</div>
+                        <h3>Tetap Terhidrasi</h3>
+                        <p>Minumlah minimal 8 gelas air setiap hari untuk mendukung metabolisme dan fungsi tubuh secara keseluruhan.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🏃</div>
+                        <h3>Olahraga Teratur</h3>
+                        <p>Lakukan setidaknya 150 menit olahraga intensitas sedang setiap minggu untuk menjaga kesehatan jantung.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">😴</div>
+                        <h3>Tidur Berkualitas</h3>
+                        <p>Dapatkan 7-9 jam tidur berkualitas setiap malam untuk mendukung pemulihan dan keseimbangan mental.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">💪</span>
+                        <span class="logo-text">PowerFit</span>
+                    </div>
+                    <p>Ubah hidup Anda dengan pengalaman kebugaran terbaik di kota.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <div class="footer-links">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="services.html">Layanan</a>
+                        <a href="bmi.html">Kalkulator BMI</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <div class="contact-info">
+                        <p>📞 (081) 217-103-292</p>
+                        <p>📧 info@powerfit.com</p>
+                        <p>📍 Jl. Kebugaran No.123, Gym City</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PowerFit Gym. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

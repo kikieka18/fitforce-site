@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - PowerFit Gym</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    /* Tab buttons styled like the main action button */
+    .tab-btn {
+        padding: 10px 18px;
+        border-radius: 50px;
+        border: 2px solid rgba(255,255,255,0.06);
+        background: transparent;
+        color: #fff;
+        font-weight: 600;
+        transition: all 0.25s ease;
+        cursor: pointer;
+        box-shadow: none;
+    }
+    .tab-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(255,204,0,0.08); }
+    .tab-btn.active {
+        background: linear-gradient(135deg,#ffcc00,#f5b700);
+        color: #000;
+        border-color: #ffcc00;
+        box-shadow: 0 6px 18px rgba(255,204,0,0.25);
+    }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">💪</span>
+                <span class="logo-text">PowerFit</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="about.html" class="nav-link">Tentang</a>
+                <a href="services.html" class="nav-link">Layanan</a>
+                <a href="bmi.html" class="nav-link">Kalkulator BMI</a>
+                <a href="register.html" class="nav-link">Daftar</a>
+                <a href="login.html" class="nav-link active">Masuk</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="auth-section">
+            <div class="container">
+                <div class="auth-container login-container" style="display:flex;justify-content:center">
+                    <div style="width:720px;max-width:95%;background:#0f0f0f;padding:18px;border-radius:12px;display:flex;flex-direction:column">
+                        <div style="display:flex;gap:12px;align-items:center;">
+                            <!-- use consistent button classes: inactive tab as secondary, active will get primary via JS -->
+                            <button id="tabMember" class="btn btn-secondary" style="flex:1;border-radius:8px">Login Member</button>
+                            <button id="tabAdmin" class="btn btn-secondary" style="flex:1;border-radius:8px">Login Admin</button>
+                        </div>
+
+                        <div id="tabContent" style="margin-top:16px">
+                            <!-- Member content -->
+                            <div id="memberPanel">
+                                <form class="auth-form" id="loginForm">
+                                    <div class="form-group">
+                                        <label for="loginEmail" class="form-label">Alamat Email</label>
+                                        <input type="email" id="loginEmail" name="email" class="form-input" required>
+                                        <div class="error-message" id="loginEmailError"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="loginPassword" class="form-label">Kata Sandi</label>
+                                        <input type="password" id="loginPassword" name="password" class="form-input" required>
+                                        <div class="error-message" id="loginPasswordError"></div>
+                                    </div>
+
+                                    <div class="form-group checkbox-group" style="display:flex;justify-content:space-between;align-items:center">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                                            <span class="checkmark"></span>
+                                            Ingat saya
+                                        </label>
+                                        <a href="forgot-password.html" class="link-accent">Lupa kata sandi?</a>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+                                </form>
+                                <div style="margin-top:12px">
+                                    <h4>Masuk Demo</h4>
+                                    <p>Gunakan kredensial:</p>
+                                    <div class="demo-credentials">
+                                        <p><strong>Email:</strong> demo@powerfit.com</p>
+                                        <p><strong>Kata Sandi:</strong> demo123</p>
+                                    </div>
+                                    <button type="button" class="btn btn-secondary btn-full" onclick="fillDemoCredentials()">Gunakan Akun Demo</button>
+                                </div>
+                            </div>
+
+                            <!-- Admin content -->
+                            <div id="adminPanel" style="display:none">
+                                <form id="adminLoginForm">
+                                    <div class="form-group">
+                                        <label for="adminEmail2" class="form-label">Email Admin</label>
+                                        <input type="email" id="adminEmail2" name="adminEmail" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adminPassword2" class="form-label">Kata Sandi</label>
+                                        <input type="password" id="adminPassword2" name="adminPassword" class="form-input" required>
+                                    </div>
+                                    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+                                        <!-- Keep admin login visually consistent with primary action when appropriate -->
+                                        <button type="button" id="adminLoginSubmit" class="btn btn-primary">Masuk Admin</button>
+                                    </div>
+                                    <div id="adminLoginError" style="margin-top:8px;color:#f66"></div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:12px;color:#aaa">Belum punya akun? <a href="register.html" class="link-accent">Buat akun di sini</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;z-index:10000">
+        <div style="background:#111;color:#fff;padding:20px;border-radius:10px;max-width:420px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,0.6)">
+            <h3 style="margin-top:0">Login Admin</h3>
+            <div style="display:flex;flex-direction:column;gap:8px">
+                <input id="adminEmailInput" placeholder="Email admin" style="padding:10px;border-radius:8px;border:1px solid #333;background:#0f0f0f;color:#fff" />
+                <input id="adminPassInput" placeholder="Kata sandi" type="password" style="padding:10px;border-radius:8px;border:1px solid #333;background:#0f0f0f;color:#fff" />
+                <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+                    <button id="adminCancelBtn" class="btn btn-secondary">Batal</button>
+                    <button id="adminSubmitBtn" class="btn btn-primary">Masuk sebagai Admin</button>
+                </div>
+                <div id="adminLoginMsg" style="margin-top:8px"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">💪</span>
+                        <span class="logo-text">PowerFit</span>
+                    </div>
+                    <p>Ubah hidup Anda dengan pengalaman kebugaran terbaik di kota.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <div class="footer-links">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="services.html">Layanan</a>
+                        <a href="bmi.html">Kalkulator BMI</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <div class="contact-info">
+                        <p>📞 (081) 217-103-292</p>
+                        <p>📧 info@powerfit.com</p>
+                        <p>📍 Jl. Kebugaran No.123, Gym City</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PowerFit Gym. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

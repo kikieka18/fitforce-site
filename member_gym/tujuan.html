@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetapkan Tujuan - PowerFit Gym</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">💪</span>
+                <span class="logo-text">PowerFit</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="services.html" class="nav-link">Layanan</a>
+                <a href="dashboard.html" class="nav-link active">Dasbor</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">Tetapkan <span class="accent-text">Tujuan</span></h1>
+                <p class="page-subtitle">Atur target kebugaran pribadi Anda dan capai bersama PowerFit!</p>
+            </div>
+        </section>
+
+        <section class="goal-section">
+            <div class="container">
+                <div class="goal-form">
+                    <h2>Buat Tujuan Baru</h2>
+                    <form id="goalForm">
+                        <label>Jenis Tujuan</label>
+                        <select id="goalType" required>
+                            <option value="">-- Pilih Tujuan --</option>
+                            <option value="Menurunkan Berat Badan">Menurunkan Berat Badan</option>
+                            <option value="Meningkatkan Massa Otot">Meningkatkan Massa Otot</option>
+                            <option value="Menjaga Kebugaran">Menjaga Kebugaran</option>
+                        </select>
+
+                        <label>Target Waktu (minggu)</label>
+                        <input id="goalWeeks" type="number" placeholder="contoh: 8" required>
+
+                        <label>Catatan Tambahan</label>
+                        <textarea id="goalNotes" placeholder="Tulis motivasi atau catatan untuk diri sendiri..." rows="4"></textarea>
+
+                        <button type="submit" class="btn btn-primary">Simpan Tujuan</button>
+                    </form>
+                    <div id="goalResult" style="margin-top:12px"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PowerFit Gym. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script>
+        (function(){
+            const form = document.getElementById('goalForm');
+            const resultEl = document.getElementById('goalResult');
+            const baseUrl = (location && location.protocol && location.protocol.indexOf('file')===0) ? 'http://localhost:3000' : (location.origin || 'http://localhost:3000');
+
+            form.addEventListener('submit', async (e)=>{
+                e.preventDefault();
+                resultEl.innerHTML = '';
+                const type = document.getElementById('goalType').value;
+                const weeks = document.getElementById('goalWeeks').value;
+                const notes = document.getElementById('goalNotes').value;
+                if(!type||!weeks) return resultEl.innerHTML = '<div class="alert alert-error">Jenis tujuan dan target waktu diperlukan</div>';
+
+                let email = null;
+                try { const u = localStorage.getItem('currentUser'); if(u) email = JSON.parse(u).email; } catch(e){}
+                if (!email) {
+                    showAlert('Silakan login terlebih dahulu untuk menyimpan tujuan', 'warning');
+                    setTimeout(()=> window.location.href = 'login.html', 900);
+                    return;
+                }
+
+                const payload = { email: email || 'guest', tujuan: type, waktu: weeks, catatan: notes };
+
+                try {
+                    const res = await fetch(baseUrl + '/tujuan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    const j = await res.json().catch(()=>({}));
+                    if (res.ok) {
+                        resultEl.innerHTML = '<div class="alert alert-success">Tujuan berhasil disimpan</div>';
+                        form.reset();
+                    } else {
+                        resultEl.innerHTML = '<div class="alert alert-error">Gagal: '+(j.message||res.statusText||res.status)+'</div>';
+                    }
+                } catch(err) {
+                    console.error(err);
+                    resultEl.innerHTML = '<div class="alert alert-error">Terjadi kesalahan: '+(err.message||err)+'</div>';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

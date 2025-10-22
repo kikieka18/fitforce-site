@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan - PowerFit Gym</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">💪</span>
+                <span class="logo-text">PowerFit</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="about.html" class="nav-link">Tentang</a>
+                <a href="services.html" class="nav-link active">Layanan</a>
+                <a href="bmi.html" class="nav-link">Kalkulator BMI</a>
+                <a href="register.html" class="nav-link">Daftar</a>
+                <a href="login.html" class="nav-link">Masuk</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">Layanan <span class="accent-text">Kami</span></h1>
+                <p class="page-subtitle">Pilih program yang tepat untuk mencapai tujuan kebugaran Anda</p>
+            </div>
+        </section>
+
+        <!-- Payment Modal -->
+        <div id="paymentModal" class="payment-modal" style="display:none;">
+            <div class="payment-content">
+                <h3>Pembayaran untuk <span id="paymentPackage">-</span></h3>
+                <p>Jumlah: <strong id="paymentAmount">-</strong></p>
+
+                <label>Pilih Metode Pembayaran:</label>
+                <div class="payment-methods">
+                    <button class="btn" data-method="BCA VA">BCA Virtual Account</button>
+                    <button class="btn" data-method="Mandiri VA">Mandiri VA</button>
+                    <button class="btn" data-method="BNI VA">BNI VA</button>
+                    <button class="btn" data-method="OVO">OVO</button>
+                    <button class="btn" data-method="DANA">DANA</button>
+                    <button class="btn" data-method="GoPay">GoPay</button>
+                    <button class="btn" data-method="ShopeePay">ShopeePay</button>
+                    <button class="btn" data-method="QRIS">QRIS</button>
+                </div>
+
+                <div id="paymentInstruction" style="margin-top:12px;"></div>
+
+                <div class="payment-actions" style="margin-top:12px;">
+                    <button id="startPaymentBtn" class="btn btn-primary"><a href="payment-proof.html">Mulai Pembayaran</a></button>
+                    <button id="closePaymentBtn" class="btn btn-outline">Batal</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="services-section">
+            <div class="container">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-header">
+                            <div class="service-icon">🏋️</div>
+                            <h3>Pelatihan Kebugaran</h3>
+                        </div>
+                        <div class="service-content">
+                            <p class="service-description">Program kekuatan dan ketahanan yang dirancang untuk membangun otot, meningkatkan daya tahan, dan memperbaiki kebugaran secara keseluruhan.</p>
+                            <ul class="service-features">
+                                <li>Sesi pelatihan pribadi</li>
+                                <li>Rencana latihan khusus</li>
+                                <li>Program latihan progresif</li>
+                                <li>Panduan nutrisi</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-tag">
+                                    <span class="price">135rb</span>
+                                    <span class="period">/bulan</span>
+                                </div>
+                                <button class="btn btn-primary service-btn" onclick="selectService('Fitness Training', 79)">Pilih Paket</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card featured">
+                        <div class="featured-badge">Paling Populer</div>
+                        <div class="service-header">
+                            <div class="service-icon">🧘</div>
+                            <h3>Yoga & Kesehatan</h3>
+                        </div>
+                        <div class="service-content">
+                            <p class="service-description">Program kebugaran tubuh dan pikiran termasuk yoga, meditasi, dan pelatihan fleksibilitas untuk meningkatkan kesejahteraan mental dan fisik.</p>
+                            <ul class="service-features">
+                                <li>Yoga Hatha & Vinyasa</li>
+                                <li>Kelas meditasi</li>
+                                <li>Pelatihan fleksibilitas</li>
+                                <li>Manajemen stres</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-tag">
+                                    <span class="price">125rb</span>
+                                    <span class="period">/bulan</span>
+                                </div>
+                                <button class="btn btn-primary service-btn" onclick="selectService('Yoga & Wellness', 59)">Pilih Paket</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-header">
+                            <div class="service-icon">❤️</div>
+                            <h3>Program Kardio</h3>
+                        </div>
+                        <div class="service-content">
+                            <p class="service-description">Program latihan kardiovaskular berenergi tinggi yang berfokus pada pembakaran lemak, kesehatan jantung, dan peningkatan daya tahan tubuh.</p>
+                            <ul class="service-features">
+                                <li>Sesi latihan HIIT</li>
+                                <li>Program lari</li>
+                                <li>Kelas bersepeda</li>
+                                <li>Pemantauan detak jantung</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-tag">
+                                    <span class="price">100rb</span>
+                                    <span class="period">/bulan</span>
+                                </div>
+                                <button class="btn btn-primary service-btn" onclick="selectService('Cardio Programs', 69)">Pilih Paket</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-header">
+                            <div class="service-icon">💃</div>
+                            <h3>Zumba Dance</h3>
+                        </div>
+                        <div class="service-content">
+                            <p class="service-description">Kelas kebugaran dansa yang menyenangkan dan penuh energi, menggabungkan musik Latin dan internasional dengan gerakan tari yang mudah diikuti.</p>
+                            <ul class="service-features">
+                                <li>Latihan kebugaran dansa Latin</li>
+                                <li>Kelas dansa kelompok</li>
+                                <li>Latihan pembakar kalori</li>
+                                <li>Pengalaman kebugaran sosial</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-tag">
+                                    <span class="price">85rb</span>
+                                    <span class="period">/bulan</span>
+                                </div>
+                                <button class="btn btn-primary service-btn" onclick="selectService('Zumba Dance', 49)">Pilih Paket</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="membership-benefits">
+            <div class="container">
+                <h2 class="section-title">Manfaat Keanggotaan</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">⏰</div>
+                        <h3>Akses 24/7</h3>
+                        <p>Berolahraga kapan pun sesuai jadwal Anda</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🚿</div>
+                        <h3>Fasilitas Premium</h3>
+                        <p>Kamar ganti, shower, dan fasilitas bersih dan nyaman</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">📱</div>
+                        <h3>Aplikasi Seluler</h3>
+                        <p>Lacak latihan dan pesan kelas dengan mudah</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🎯</div>
+                        <h3>Pelacakan Tujuan</h3>
+                        <p>Pantau kemajuan Anda dengan alat kami</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">👥</div>
+                        <h3>Komunitas</h3>
+                        <p>Bergabung dengan komunitas kebugaran yang suportif</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🏆</div>
+                        <h3>Dukungan Ahli</h3>
+                        <p>Akses ke pelatih dan ahli gizi bersertifikat</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Siap Memulai Perjalanan Kebugaranmu?</h2>
+                    <p>Bergabunglah dengan PowerFit hari ini dan ambil langkah pertama menuju dirimu yang lebih baik, sehat, dan kuat.</p>
+                    <a href="/register.html" class="btn btn-primary btn-lg">Mulai Sekarang</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">💪</span>
+                        <span class="logo-text">PowerFit</span>
+                    </div>
+                    <p>Ubah hidup Anda dengan pengalaman kebugaran terbaik di desa.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <div class="footer-links">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="services.html">Layanan</a>
+                        <a href="bmi.html">Kalkulator BMI</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <div class="contact-info">
+                        <p>📞 (081) 217-103-292</p>
+                        <p>📧 info@powerfit.com</p>
+                        <p>📍 Jl. Kebugaran No.123, Gym City</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PowerFit Gym. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

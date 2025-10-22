@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Kelas - PowerFit Gym</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">💪</span>
+                <span class="logo-text">PowerFit</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="services.html" class="nav-link">Layanan</a>
+                <a href="dashboard.html" class="nav-link active">Dasbor</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">Pesan <span class="accent-text">Kelas</span></h1>
+                <p class="page-subtitle">Pilih jadwal latihan yang sesuai dengan waktu dan tujuan Anda!</p>
+            </div>
+        </section>
+
+        <section class="class-booking">
+            <div class="container">
+                <div class="booking-form">
+                    <h2>Formulir Pemesanan Kelas</h2>
+                    <form id="bookingForm">
+                        <label>Nama Lengkap</label>
+                        <input id="bkName" type="text" placeholder="Masukkan nama Anda" required>
+
+                        <label>Pilih Jenis Kelas</label>
+                        <select id="bkClass" required>
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="Yoga">Yoga</option>
+                            <option value="HIIT">HIIT</option>
+                            <option value="Body Pump">Body Pump</option>
+                            <option value="Cardio Blast">Cardio Blast</option>
+                        </select>
+
+                        <label>Tanggal Latihan</label>
+                        <input id="bkDate" type="date" required>
+
+                        <label>Waktu Latihan</label>
+                        <select id="bkTime" required>
+                            <option value="Pagi (08:00 - 10:00)">Pagi (08:00 - 10:00)</option>
+                            <option value="Siang (12:00 - 14:00)">Siang (12:00 - 14:00)</option>
+                            <option value="Sore (16:00 - 18:00)">Sore (16:00 - 18:00)</option>
+                        </select>
+
+                        <button type="submit" class="btn btn-primary">Pesan Sekarang</button>
+                    </form>
+                    <div id="bookingResult" style="margin-top:12px"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PowerFit Gym. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script>
+        (function(){
+            const form = document.getElementById('bookingForm');
+            const resultEl = document.getElementById('bookingResult');
+            const baseUrl = (location && location.protocol && location.protocol.indexOf('file')===0) ? 'http://localhost:3000' : (location.origin || 'http://localhost:3000');
+
+            form.addEventListener('submit', async (e)=>{
+                e.preventDefault();
+                resultEl.innerHTML = '';
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const name = document.getElementById('bkName').value.trim();
+                const kelas = document.getElementById('bkClass').value;
+                const tanggal = document.getElementById('bkDate').value;
+                const waktu = document.getElementById('bkTime').value;
+                if(!name||!kelas||!tanggal||!waktu) return resultEl.innerHTML = '<div class="alert alert-error">Semua field harus diisi</div>';
+
+                // require logged-in user
+                let email = null;
+                try { const u = localStorage.getItem('currentUser'); if(u) email = JSON.parse(u).email; } catch(e){}
+                if (!email) {
+                    showAlert('Silakan login terlebih dahulu untuk memesan kelas', 'warning');
+                    setTimeout(()=> window.location.href = 'login.html', 900);
+                    return;
+                }
+
+                const payload = { email: email, nama_kelas: kelas, instruktur: 'TBD', waktu_kelas: waktu, tanggal_kelas: tanggal };
+
+                // disable button and show progress
+                if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Menyimpan...'; }
+                try {
+                    const res = await fetch(baseUrl + '/kelas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    let bodyText = '';
+                    try { bodyText = await res.text(); } catch(e) { bodyText = ''; }
+                    let j = {};
+                    try { j = bodyText ? JSON.parse(bodyText) : {}; } catch(e) { j = { message: bodyText }; }
+
+                    if (res.ok) {
+                        showAlert('Pesanan kelas berhasil disimpan', 'success');
+                        resultEl.innerHTML = '<div class="alert alert-success">Pesanan kelas berhasil disimpan</div>';
+                        form.reset();
+                    } else {
+                        // show detailed error for debugging
+                        const errMsg = j.message || bodyText || res.statusText || ('Status '+res.status);
+                        showAlert('Gagal menyimpan pesanan: '+errMsg, 'error');
+                        resultEl.innerHTML = '<div class="alert alert-error">Gagal menyimpan pesanan: '+errMsg+'</div>';
+                        console.error('Failed /kelas', res.status, errMsg, 'payload', payload);
+                    }
+                } catch(err) {
+                    console.error('Network error when calling /kelas', err, 'payload', payload);
+                    resultEl.innerHTML = '<div class="alert alert-error">Terjadi kesalahan jaringan: '+(err.message||err)+'</div>';
+                    showAlert('Terjadi kesalahan jaringan saat menyimpan pesanan', 'error');
+                } finally {
+                    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Pesan Sekarang'; }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

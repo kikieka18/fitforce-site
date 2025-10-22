@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unggah Bukti Transfer - PowerFit</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">💪</span>
+                <span class="logo-text">PowerFit</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">Unggah Bukti Transfer</h1>
+                <p class="page-subtitle">Silakan unggah bukti transfer untuk pembayaran Anda</p>
+            </div>
+        </section>
+
+        <section class="services-section">
+            <div class="container">
+                <div class="service-card" style="max-width:700px;margin:0 auto;">
+                    <div class="card-content">
+                        <div id="txDetails">
+                            <p>Nomor Transaksi: <strong id="txId">-</strong></p>
+                            <p>Tujuan Transfer: <strong id="targetAccount">-</strong></p>
+                            <p>Atas Nama: <strong id="targetName">PowerFit Gym</strong></p>
+                            <p>Jumlah yang harus dibayar: <strong id="txAmount">-</strong></p>
+                        </div>
+
+                        <hr />
+
+                        <form id="proofForm">
+                            <div class="form-group">
+                                <label for="senderName" class="form-label">Nama Pengirim</label>
+                                <input id="senderName" name="senderName" class="form-input" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="targetAccountInput" class="form-label">Nomor Tujuan</label>
+                                <input id="targetAccountInput" name="targetAccountInput" class="form-input" />
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Unggah Bukti (jpg/png)</label>
+                                <input type="file" id="proofFile" accept="image/*" />
+                            </div>
+
+                            <div class="form-group">
+                                <button type="button" id="submitProofBtn" class="btn btn-primary">Proses Pembayaran</button>
+                            </div>
+                        </form>
+
+                        <div id="uploadResult" style="margin-top:12px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Read tx id from query param or localStorage
+        (function(){
+            const params = new URLSearchParams(window.location.search);
+            const tx = params.get('tx') || localStorage.getItem('lastTx');
+            if (!tx) {
+                document.getElementById('txDetails').innerHTML = '<p>Tidak ada transaksi yang ditemukan.</p>';
+                return;
+            }
+            document.getElementById('txId').textContent = tx;
+
+            // fetch transaction status for details
+            fetch(`/transaction-status/${tx}`)
+            .then(r=>r.json())
+            .then(data=>{
+                document.getElementById('txAmount').textContent = data.amount;
+                // fill some defaults
+                const meta = data.meta || {};
+                document.getElementById('targetAccount').textContent = meta.va_number || meta.target_account || 'Silakan transfer sesuai instruksi';
+                // keep in input
+                document.getElementById('targetAccountInput').value = meta.va_number || '';
+            })
+            .catch(err=>console.error(err));
+
+            document.getElementById('submitProofBtn').addEventListener('click', async ()=>{
+                const fileInput = document.getElementById('proofFile');
+                if (!fileInput.files || fileInput.files.length === 0) return alert('Pilih file bukti terlebih dahulu');
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    const base64 = e.target.result; // includes data:image/... base64,
+                    const payload = {
+                        tx_id: tx,
+                        sender_name: document.getElementById('senderName').value,
+                        amount: document.getElementById('txAmount').textContent,
+                        target_account: document.getElementById('targetAccountInput').value,
+                        file_base64: base64
+                    };
+
+                    try {
+                        const res = await fetch('http://localhost:3000/submit-proof', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        const json = await res.json().catch(()=>({}));
+                        if (res.ok) {
+                            // show clear success message and disable button to prevent double upload
+                            document.getElementById('uploadResult').innerHTML = '<div class="alert alert-success"><strong>Pembayaran berhasil</strong><div style="margin-top:6px">'+(json.message||'Bukti diterima')+'</div></div>';
+                            document.getElementById('submitProofBtn').disabled = true;
+                            // clear lastTx so user isn't prompted again
+                            try { localStorage.removeItem('lastTx'); } catch(e){}
+                        } else {
+                            document.getElementById('uploadResult').innerHTML = '<div class="alert alert-error">HTTP '+res.status+': '+(json.message||JSON.stringify(json))+'</div>';
+                            console.error('Submit proof failed', res.status, json);
+                        }
+                    } catch(err) {
+                        console.error(err);
+                        document.getElementById('uploadResult').innerHTML = '<div class="alert alert-error">Terjadi kesalahan: '+(err && err.message ? err.message : err)+'</div>';
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        })();
+    </script>
+</body>
+</html>

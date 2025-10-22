@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - PowerFit Gym</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">💪</span>
+                <span class="logo-text">PowerFit</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="about.html" class="nav-link">Tentang</a>
+                <a href="services.html" class="nav-link">Layanan</a>
+                <a href="bmi.html" class="nav-link">Kalkulator BMI</a>
+                <a href="register.html" class="nav-link active">Daftar</a>
+                <a href="login.html" class="nav-link">Masuk</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="auth-section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h1>Bergabung dengan <span class="accent-text">PowerFit</span></h1>
+                        <p>Mulai transformasi kebugaranmu hari ini</p>
+                    </div>
+                    
+                    <form class="auth-form" id="registerForm">
+                        <div class="form-group">
+                            <label for="fullName" class="form-label">Nama Lengkap</label>
+                            <input type="text" id="fullName" name="fullName" class="form-input" required>
+                            <div class="error-message" id="fullNameError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Alamat Email</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Nomor Telepon</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" required>
+                            <div class="error-message" id="phoneError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Kata Sandi</label>
+                            <input type="password" id="password" name="password" class="form-input" required>
+                            <div class="error-message" id="passwordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">Konfirmasi Kata Sandi</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" required>
+                            <div class="error-message" id="confirmPasswordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="package" class="form-label">Pilih Paket</label>
+                            <select id="package" name="package" class="form-select" required>
+                                <option value="">Pilih paket</option>
+                                <option value="Fitness Training">Pelatihan Kebugaran - 135rb/bulan</option>
+                                <option value="Yoga & Wellness">Yoga & Kesehatan - 125rb/bulan</option>
+                                <option value="Cardio Programs">Program Kardio - 100rb/bulan</option>
+                                <option value="Zumba Dance">Zumba Dance - 85rb/bulan</option>
+                            </select>
+                            <div class="error-message" id="packageError"></div>
+                        </div>
+
+                       <div class="form-group terms-container">
+                         <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms">
+                                <span class="checkmark"></span>
+                                Saya setuju dengan 
+                                <a href="#" id="termsLink" class="link-accent">Syarat dan Ketentuan</a>
+                            </label>
+                            <div class="error-message" id="termsError"></div>
+                        </div>
+
+
+                        <button type="submit" class="btn btn-primary btn-full">Buat Akun</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Sudah punya akun? <a href="#" id="loginRedirect" class="link-accent">Masuk di sini</a></p>
+                    </div>
+
+                </div>
+
+                <div class="auth-benefits">
+                    <h3>Apa yang Anda dapatkan dengan keanggotaan:</h3>
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Akses gym 24/7</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Pelatihan pribadi oleh ahli</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Kelas kebugaran kelompok</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Fasilitas dan peralatan modern</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Panduan nutrisi</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Alat pelacak perkembangan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">💪</span>
+                        <span class="logo-text">PowerFit</span>
+                    </div>
+                    <p>Ubah hidup Anda dengan pengalaman kebugaran terbaik di kota.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <div class="footer-links">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="services.html">Layanan</a>
+                        <a href="bmi.html">Kalkulator BMI</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <div class="contact-info">
+                        <p>📞 (081) 217-103-292</p>
+                        <p>📧 info@powerfit.com</p>
+                        <p>📍 Jl. Kebugaran No.123, Gym City</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PowerFit Gym. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const termsLink = document.getElementById('termsLink');
+    const termsCheckbox = document.getElementById('terms');
+    const registerForm = document.getElementById('registerForm');
+    const loginRedirect = document.getElementById('loginRedirect');
+
+    // === 1. Popup modal Syarat & Ketentuan ===
+    if (termsLink) {
+        termsLink.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const modal = document.createElement('div');
+            modal.className = 'terms-modal';
+            modal.innerHTML = `
+                <div class="terms-content">
+                    <h2>Syarat & Ketentuan PowerFit Gym</h2>
+                    <p>Dengan membuat akun, Anda menyetujui hal-hal berikut:</p>
+                    <ul>
+                        <li>Anda akan menjaga keamanan akun pribadi Anda.</li>
+                        <li>Anda tidak akan menggunakan akun untuk tujuan ilegal.</li>
+                        <li>PowerFit berhak menghentikan keanggotaan jika terjadi pelanggaran.</li>
+                        <li>Data Anda digunakan hanya untuk keperluan keanggotaan PowerFit.</li>
+                    </ul>
+                    <button id="closeTerms" class="btn btn-secondary">Tutup</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            // Tutup modal
+            document.getElementById('closeTerms').addEventListener('click', () => modal.remove());
+        });
+    }
+
+    // === 2. Validasi wajib centang ===
+    if (registerForm) {
+        registerForm.addEventListener('submit', (e) => {
+            if (!termsCheckbox.checked) {
+                e.preventDefault();
+                alert('❗ Harap setujui Syarat dan Ketentuan terlebih dahulu.');
+            }
+        });
+    }
+
+    // === 3. Redirect login ===
+    if (loginRedirect) {
+        loginRedirect.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = 'login.html';
+        });
+    }
+});
+</script>
+</body>
+</html>
